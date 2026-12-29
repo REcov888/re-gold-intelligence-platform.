@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from backend.market_data import get_market_status
 
 app = FastAPI(
     title="R.E Gold Intelligence",
@@ -17,6 +18,9 @@ def home():
 
 @app.get("/health")
 def health():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
+
+@app.get("/market/status")
+def market_status():
+    return get_market_status()
+
